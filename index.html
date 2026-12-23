@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestros 5 meses</title>
+<meta name="claude:search" content="Carta interactiva de aniversario de 5 meses. Se abre un sobre, se leen mensajes y se pinta una guitarra acústica. Tonos morado y verde pastel.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--m:#cdb8f0;--v:#bfe8cf;--o:#3b2a55;--p:#fbf9ff;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,var(--m),var(--v));color:var(--o);font:500 17px/1.6 Quicksand,sans-serif;text-align:center}
+body.negro{background:#000;color:var(--m)}
+section{display:none;width:min(94vw,460px);padding:20px 0}
+section.on{display:block}
+h1{font:600 2.8rem/1.1 Caveat,cursive;margin:0 0 16px}
+.hoja{background:var(--p);border-radius:6px 28px;padding:26px;margin-bottom:20px;white-space:pre-line}
+button{font:700 1rem Quicksand,sans-serif;border:2px solid var(--o);border-radius:30px;padding:10px 24px;margin:4px;cursor:pointer;background:var(--o);color:#fff}
+button.atras{background:transparent;color:var(--o)}
+button:focus-visible{outline:3px solid #fff}
+#sobre{all:unset;cursor:pointer;display:block;width:260px;height:170px;margin:30px auto;position:relative;background:var(--m);border-radius:8px;perspective:700px}
+#sobre:focus-visible{outline:3px solid var(--v)}
+#sobre i{position:absolute;inset:0;background:var(--v);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s}
+#sobre b{position:absolute;left:104px;top:78px;font-size:52px;color:var(--o);transition:opacity .4s}
+#sobre.abierto i{transform:rotateX(180deg)}
+#sobre.abierto b{opacity:0}
+svg{width:100%;max-height:52vh}
+svg [data-p]{fill:#fff;stroke:var(--o);stroke-width:2.5;cursor:pointer}
+.col{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.col button{width:34px;height:34px;padding:0;margin:0}
+.col button[aria-pressed=true]{outline:3px solid var(--o);outline-offset:2px}
+input[type=color]{width:44px;height:34px;border:0;background:none;padding:0}
+</style>
+</head>
+<body class="negro">
+
+<section class="on">
+  <h1>Tienes una carta</h1>
+  <button id="sobre" aria-label="Abrir la carta"><i></i><b>♥</b></button>
+  <p>Tócala para abrirla</p>
+</section>
+
+<section>
+  <h1>Para Breiner...</h1>
+  <div class="hoja" data-t="carta"></div>
+</section>
+
+<section>
+  <h1>Feliz aniversario</h1>
+  <div class="hoja" data-t="aniversario"></div>
+</section>
+
+<section>
+  <h1>Sé que te gusta la guitarra</h1>
+  <div class="hoja" data-t="guitarra"></div>
+</section>
+
+<section>
+  <h1>Pinta tu guitarra</h1>
+  <p>Elige un color y toca una parte.</p>
+  <div id="lienzo">
+  <svg viewBox="0 0 240 440" role="img" aria-label="Guitarra acústica">
+    <path data-p d="M120 165C75 165 55 195 62 230C66 252 75 262 68 278C30 305 25 345 45 385C62 420 90 430 120 430S178 420 195 385C215 345 210 305 172 278C165 262 174 252 178 230C185 195 165 165 120 165Z"/>
+    <path data-p d="M120 178C85 178 70 200 75 228C80 250 90 262 80 285C45 310 40 345 57 380C72 408 95 417 120 417S168 408 183 380C200 345 195 310 160 285C150 262 160 250 165 228C170 200 155 178 120 178Z"/>
+    <path data-p d="M145 270C175 270 182 310 165 340C150 355 140 335 145 315Z"/>
+    <circle data-p cx="120" cy="290" r="34"/>
+    <circle data-p cx="120" cy="290" r="24" style="fill:#3b2a55"/>
+    <path data-p d="M107 70H133L135 260H105Z"/>
+    <path data-p d="M103 70L96 14Q120 4 144 14L137 70Z"/>
+    <g fill="#3b2a55"><circle cx="92" cy="25" r="6"/><circle cx="93" cy="43" r="6"/><circle cx="96" cy="60" r="6"/><circle cx="148" cy="25" r="6"/><circle cx="147" cy="43" r="6"/><circle cx="144" cy="60" r="6"/></g>
+    <rect data-p x="85" y="355" width="70" height="18" rx="7"/>
+    <path stroke="#3b2a55" fill="none" d="M110 30V364M114 30V364M118 30V364M122 30V364M126 30V364M130 30V364M107 100H133M107 130H133M106 160H134M106 190H134M106 220H134" pointer-events="none"/>
+  </svg>
+  </div>
+  <div class="col" id="colores"></div>
+</section>
+
+<section>
+  <h1>Feliz 5 meses de aniversario, mi amor</h1>
+  <div id="obra"></div>
+  <div class="hoja" data-t="final"></div>
+</section>
+
+<nav id="nav" hidden><button class="atras" id="atras">Atrás</button><button id="sig">Siguiente</button></nav>
+
+<script>
+// ✏️ ESCRIBE AQUÍ TUS PALABRAS (entre las comillas ` `)
+const TEXTOS = {
+  carta: `Sé que me demoré en hacerlo... y sí, lo siento. Con todo lo que pasó, los exámenes, 
+  las presiones y otras cosas, no tuve tiempo de dártelo en ese día especial, 
+  pero aquí lo tienes. Sé que no es tan bonito como los demás, pero aquí lo tienes :D.`,
+  aniversario: `Gracias por estar conmigo todo este tiempo. Sé que sí hubo momentos de discusiones, desacuerdos y cosas así, normales en las parejas, pero es que tú siempre solucionas todo... Admiro eso de ti y me gusta mucho.
+    Además, eso no es lo único que me gusta de ti, son muchas cosas: tu risa, estar contigo, jugar contigo, pasar tiempo contigo. Amo tu carácter romántico, haces que me vuelva adicta a ti. Amo en realidad todo de ti, no sabes cómo te amo, muak.
+    Eres muy importante para mí. Estando a tu lado me abriste a este mundo más bonito, y amo que seas tú. Eres todo lo que pedí y no quiero cambiarlo por nada en el mundo, ya que eres tú quien me calma con tu guitarra cuando ando enojada o triste.
+    Y pues tengo una cosa que contarte... Esa vez que tocaste esa música de El libro de la vida, esa misma música me gustó. Un día, cuando estaba viendo la película por TikTok con Debora, dije que si alguien tocara eso para mí sería lo más bello y hermoso que pudiera recibir, y me pondría a llorar por la emoción y lo bonito del momento...
+    Tú cambiaste muchas cosas en mí. Algunas veces me da vergüenza y me cuesta decirlo cuando quiero darte amor, pero aun así lo digo, porque eres tú quien quiero que vea esta versión mía... Antes se la mostré a alguien que no merecía nada, pero contigo quiero arriesgarme, quiero darlo todo y te esperaré... Sé que será difícil por el miedo, las burlas de mis familiares y las cosas que me dirán para desanimarme, pero... quiero hacerlo por ti, porque te amo, Breiner. Me enamoras más y más, y no quiero soltarte nunca. <3`,
+  guitarra: `Por eso te preparé un pequeño juego: una guitarra para que la pintes como tú quieras.`,
+  final: `Gracias por estos 5 meses. Esta guitarra la pintaste tú, y este recuerdo es nuestro.`
+};
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = TEXTOS[e.dataset.t]);
+
+const pags = [...document.querySelectorAll('section')];
+const nav = document.getElementById('nav');
+const sobre = document.getElementById('sobre');
+let n = 0, abriendo = false;
+function ir(i) {
+  n = i;
+  pags.forEach((p, k) => p.classList.toggle('on', k === i));
+  pags[i].append(nav);
+  nav.hidden = i === 0;
+  document.body.classList.toggle('negro', i === 0);
+  document.getElementById('sig').textContent = i === 4 ? 'Detener' : i === 5 ? 'Volver al inicio' : 'Siguiente';
+  if (i === 0) sobre.classList.remove('abierto');
+  if (i === 5) document.getElementById('obra').innerHTML = document.getElementById('lienzo').innerHTML;
+  scrollTo(0, 0);
+}
+sobre.onclick = () => {
+  if (abriendo) return;
+  abriendo = true;
+  sobre.classList.add('abierto');
+  setTimeout(() => { abriendo = false; ir(1); }, 1000);
+};
+document.getElementById('atras').onclick = () => ir(n - 1);
+document.getElementById('sig').onclick = () => ir((n + 1) % pags.length);
+
+let color = '#a98be0';
+const caja = document.getElementById('colores');
+function elegir(c, b) {
+  color = c;
+  caja.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}
+['#a98be0','#cdb8f0','#7fcfa0','#bfe8cf','#f7b6cb','#fff1a8','#a9d4f5','#d98c5f','#e5484d','#222222','#ffffff'].forEach((c, k) => {
+  const b = document.createElement('button');
+  b.style.background = c;
+  b.setAttribute('aria-label', 'Color ' + (k + 1));
+  b.setAttribute('aria-pressed', k === 0);
+  b.onclick = () => elegir(c, b);
+  caja.append(b);
+});
+const libre = document.createElement('input');
+libre.type = 'color';
+libre.setAttribute('aria-label', 'Otro color');
+libre.oninput = () => elegir(libre.value);
+caja.append(libre);
+document.querySelectorAll('#lienzo [data-p]').forEach(p => p.onclick = () => p.style.fill = color);
+</script>
+</body>
+</html>
